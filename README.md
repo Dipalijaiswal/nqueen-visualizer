@@ -6,7 +6,9 @@
 
 An interactive web-based application that visualizes the **N-Queen Problem** using the Backtracking algorithm. It demonstrates how queens are placed on a chessboard while ensuring that no two queens attack each other.
 
-\<p align="center">   🚀 \<a href="[https://nqueen-visualizer-vert.vercel.app/](https://nqueen-visualizer-vert.vercel.app/)">\<b>Live Demo\</b>\</a> |   💻 \<a href="[https://github.com/Dipalijaiswal/nqueen-visualizer](https://github.com/Dipalijaiswal/nqueen-visualizer)">\<b>GitHub Repository\</b>\</a> \</p>
+[🚀 **Live Demo**](https://nqueen-visualizer-vert.vercel.app/)
+
+[💻 **GitHub Repository**](https://github.com/Dipalijaiswal/nqueen-visualizer)
 
 ---
 
@@ -36,9 +38,9 @@ This project uses the Backtracking algorithm to explore possible queen placement
 
 ## 🌐 Live Demo
 
-🚀 [**Try N-Queen Visualizer**](https://nqueen-visualizer-vert.vercel.app/)
+[🚀 Try N-Queen Visualizer](https://nqueen-visualizer-vert.vercel.app/)
 
-💻 [**Explore GitHub Repository**](https://github.com/Dipalijaiswal/nqueen-visualizer)
+[💻 Explore GitHub Repository](https://github.com/Dipalijaiswal/nqueen-visualizer)
 
 ---
 
@@ -57,15 +59,15 @@ This project uses the Backtracking algorithm to explore possible queen placement
 
 ## 🛠️ Technologies Used
 
-| Technology   | Purpose                             |
-| ------------ | ----------------------------------- |
-| HTML5        | Application structure               |
-| CSS3         | Styling and layout                  |
-| JavaScript   | Application logic and visualization |
-| Font Awesome | Chess queen icons                   |
-| Git          | Version control                     |
-| GitHub       | Source code management              |
-| Vercel       | Application deployment              |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and layout |
+| JavaScript | Application logic and visualization |
+| Font Awesome | Chess queen icons |
+| Git | Version control |
+| GitHub | Source code management |
+| Vercel | Application deployment |
 
 ---
 
@@ -192,11 +194,7 @@ Passionate about web development, algorithm visualization, problem-solving, and 
 
 If you find this project interesting, please consider giving the repository a star ⭐.
 
-\<p align="center">
-&#x20; \<b>Built with ❤️ by Dipali Jaiswal\</b>
-\</p>
+**Built with ❤️ by Dipali Jaiswal**
 
-\<p align="center">
-&#x20; 🚀 Code • Learn • Build • Innovate
-\</p>
+🚀 Code • Learn • Build • Innovate
 
