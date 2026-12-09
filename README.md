@@ -1,5 +1,7 @@
 
 
+
+
 # ♛ N-Queen Visualizer
 
 ### Interactive Backtracking Algorithm Visualization
@@ -17,14 +19,14 @@ An interactive web-based application that visualizes the **N-Queen Problem** usi
 - [Introduction](#-introduction)
 - [Live Demo](#-live-demo)
 - [Features](#-features)
-- [Technologies Used](#-technologies-used)
+- [Technologies Used](#technologies-used)
 - [Algorithm Used](#-algorithm-used)
 - [How It Works](#how-it-works)
 - [Project Preview](#-project-preview)
 - [Installation and Setup](#-installation-and-setup)
 - [Project Structure](#-project-structure)
 - [Learning Outcomes](#-learning-outcomes)
-- [Author](#-about-the-developer)
+- [Author](#about-the-developer)
 
 ---
 
@@ -57,7 +59,7 @@ This project uses the Backtracking algorithm to explore possible queen placement
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -174,7 +176,7 @@ Through this project, I gained practical experience in:
 
 ---
 
-## 👩‍💻 About the Developer
+## About the Developer
 
 **Dipali Jaiswal**
 
