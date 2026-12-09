@@ -1,13 +1,12 @@
+
+
 # ♛ N-Queen Visualizer
 
 ### Interactive Backtracking Algorithm Visualization
 
 An interactive web-based application that visualizes the **N-Queen Problem** using the Backtracking algorithm. It demonstrates how queens are placed on a chessboard while ensuring that no two queens attack each other.
 
-<p align="center">
-  🚀 <a href="https://nqueen-visualizer-vert.vercel.app/"><b>Live Demo</b></a> |
-  💻 <a href="https://github.com/Dipalijaiswal/nqueen-visualizer"><b>GitHub Repository</b></a>
-</p>
+\<p align="center">   🚀 \<a href="[https://nqueen-visualizer-vert.vercel.app/](https://nqueen-visualizer-vert.vercel.app/)">\<b>Live Demo\</b>\</a> |   💻 \<a href="[https://github.com/Dipalijaiswal/nqueen-visualizer](https://github.com/Dipalijaiswal/nqueen-visualizer)">\<b>GitHub Repository\</b>\</a> \</p>
 
 ---
 
@@ -18,7 +17,7 @@ An interactive web-based application that visualizes the **N-Queen Problem** usi
 - [Features](#-features)
 - [Technologies Used](#-technologies-used)
 - [Algorithm Used](#-algorithm-used)
-- [How It Works](#-how-it-works)
+- [How It Works](#how-it-works)
 - [Project Preview](#-project-preview)
 - [Installation and Setup](#-installation-and-setup)
 - [Project Structure](#-project-structure)
@@ -37,9 +36,9 @@ This project uses the Backtracking algorithm to explore possible queen placement
 
 ## 🌐 Live Demo
 
-🚀 **[Try N-Queen Visualizer](https://nqueen-visualizer-vert.vercel.app/)**
+🚀 [**Try N-Queen Visualizer**](https://nqueen-visualizer-vert.vercel.app/)
 
-💻 **[Explore GitHub Repository](https://github.com/Dipalijaiswal/nqueen-visualizer)**
+💻 [**Explore GitHub Repository**](https://github.com/Dipalijaiswal/nqueen-visualizer)
 
 ---
 
@@ -58,15 +57,15 @@ This project uses the Backtracking algorithm to explore possible queen placement
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling and layout |
-| JavaScript | Application logic and visualization |
-| Font Awesome | Chess queen icons |
-| Git | Version control |
-| GitHub | Source code management |
-| Vercel | Application deployment |
+| Technology   | Purpose                             |
+| ------------ | ----------------------------------- |
+| HTML5        | Application structure               |
+| CSS3         | Styling and layout                  |
+| JavaScript   | Application logic and visualization |
+| Font Awesome | Chess queen icons                   |
+| Git          | Version control                     |
+| GitHub       | Source code management              |
+| Vercel       | Application deployment              |
 
 ---
 
@@ -104,9 +103,9 @@ The application provides a visual representation of the backtracking process and
 
 ### Main Features
 
-- Search Board: Displays the queen placement and backtracking process.
-- Solution Boards: Display the valid arrangements found by the algorithm.
-- Speed Control: Allows users to adjust visualization speed.
+- **Search Board:** Displays the queen placement and backtracking process.
+- **Solution Boards:** Display the valid arrangements found by the algorithm.
+- **Speed Control:** Allows users to adjust visualization speed.
 
 ---
 
@@ -193,10 +192,11 @@ Passionate about web development, algorithm visualization, problem-solving, and 
 
 If you find this project interesting, please consider giving the repository a star ⭐.
 
-<p align="center">
-  <b>Built with ❤️ by Dipali Jaiswal</b>
-</p>
+\<p align="center">
+&#x20; \<b>Built with ❤️ by Dipali Jaiswal\</b>
+\</p>
 
-<p align="center">
-  🚀 Code • Learn • Build • Innovate
-</p>
+\<p align="center">
+&#x20; 🚀 Code • Learn • Build • Innovate
+\</p>
+
