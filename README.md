@@ -184,11 +184,11 @@ MCA Candidate | Aspiring Full Stack Developer
 
 Passionate about web development, algorithm visualization, problem-solving, and learning new technologies.
 
-### Connect With Me
+## 🤝 Connect With Me
 
-- 💼 LinkedIn: [Dipali Jaiswal](https://www.linkedin.com/in/dipali04/)
-- 💻 GitHub: [Dipalijaiswal](https://github.com/Dipalijaiswal)
-- 🚀 Live Project: [N-Queen Visualizer](https://nqueen-visualizer-vert.vercel.app/)
+- 💼 [LinkedIn](https://www.linkedin.com/in/dipali04/)
+- 🐙 [GitHub](https://github.com/Dipalijaiswal)
+- 💻 [LeetCode](https://leetcode.com/u/dipalijaiswal098/)
 
 ---
 
