@@ -1,226 +1,288 @@
-'use strict'
+
+'use strict';
+
+// Getting HTML elements
 const numberbox = document.getElementById("numberbox");
 const slider = document.getElementById("slider");
-const progressBar = document.getElementById("progress-bar")
-const playButton = document.getElementById('play-button');
+const progressBar = document.getElementById("progress-bar");
+const playButton = document.getElementById("play-button");
 const pauseButton = document.getElementById("pause-button");
 
-const queen = '<i class="fas fa-chess-queen" style="color:#000"></i>';
+const chessBoard = document.getElementById("n-queen-board");
+const arrangement = document.getElementById("queen-arrangement");
 
-let n, speed, tempSpeed, q, Board = 0;
-// Board = 0;
+const queen = "♛";
 
-// Creating array for all the possible arrangements of the N-Queen
-let array = [0, 2, 1, 1, 3, 11, 5, 41, 93];
+// Variables
+let n;
+let speed = 41;
+let isRunning = false;
+let isPaused = false;
 
-// Used to store the state of the boards;
-let pos = {};
-// let position = {};
+// Number of solutions for N = 1 to 8
+const solutionCounts = [0, 1, 0, 0, 2, 10, 4, 40, 92];
 
+// Update speed slider
+speed = 101 - Number(slider.value);
 
-// Setting the slider value onSlide
-speed = (100 - slider.value) * 10;
-tempSpeed = speed;
 slider.oninput = function () {
     progressBar.style.width = this.value + "%";
-    speed = slider.value;
-    speed = (100 - speed) * 10;
+    speed = 101 - Number(this.value);
+};
+
+// Delay function
+function delay() {
+    return new Promise(resolve => setTimeout(resolve, Math.max(5, speed)));
 }
 
-class Queen {
-    constructor() {
-        this.position = Object.assign({}, pos);
-        // this.Board = 0;
-        this.uuid = [];
+// Pause and resume
+if (pauseButton) {
+    pauseButton.onclick = function () {
+        isPaused = !isPaused;
+        pauseButton.textContent = isPaused ? "Resume" : "Pause";
+    };
+}
+
+async function wait() {
+    while (isPaused) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    await delay();
+}
+
+// Create chess board
+function createBoard(title, size) {
+
+    const div = document.createElement("div");
+    div.style.display = "inline-block";
+    div.style.padding = "10px";
+    div.style.margin = "10px";
+    div.style.backgroundColor = "#ffffff";
+    div.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    div.style.borderRadius = "5px";
+    div.style.verticalAlign = "top";
+
+    const header = document.createElement("h3");
+    header.textContent = title;
+    header.style.textAlign = "center";
+    header.style.color = "black";
+
+    const table = document.createElement("table");
+    table.style.borderCollapse = "collapse";
+    table.style.margin = "auto";
+
+    const cells = [];
+
+    for (let i = 0; i < size; i++) {
+
+        const row = table.insertRow();
+        const currentRow = [];
+
+        for (let j = 0; j < size; j++) {
+
+            const cell = row.insertCell();
+
+            cell.textContent = "-";
+            cell.style.width = "25px";
+            cell.style.height = "25px";
+            cell.style.textAlign = "center";
+            cell.style.fontSize = "20px";
+            cell.style.fontWeight = "bold";
+            cell.style.border = "1px solid #373f51";
+
+            cell.style.backgroundColor =
+                (i + j) % 2 === 0 ? "#FCCD90" : "#FF9F1C";
+
+            currentRow.push(cell);
+        }
+
+        cells.push(currentRow);
     }
 
-    nQueen = async () => {
-        Board = 0;
-        this.position[`${Board}`] = {};
-        numberbox.disabled = true;
-        await q.solveQueen(Board, 0, n);
-        await q.clearColor(Board);
+    div.appendChild(header);
+    div.appendChild(table);
+    chessBoard.appendChild(div);
+
+    return cells;
+}
+
+// Display queen positions
+function updateBoard(cells, positions) {
+
+    for (let i = 0; i < n; i++) {
+
+        for (let j = 0; j < n; j++) {
+
+            cells[i][j].textContent =
+                positions[i] === j ? queen : "-";
+
+        }
+    }
+}
+
+// Check whether queen placement is safe
+function isSafe(positions, row, col) {
+
+    for (let i = 0; i < row; i++) {
+
+        // Same column
+        if (positions[i] === col) {
+            return false;
+        }
+
+        // Diagonal checking
+        if (Math.abs(positions[i] - col) === row - i) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Main N-Queen algorithm
+async function solveNQueen(
+    row,
+    positions,
+    solutionNumber,
+    totalSolutions
+) {
+
+    if (row === n) {
+
+        // A complete solution is found
+        solutionNumber.count++;
+
+        const solutionCells = createBoard(
+            `Solution ${solutionNumber.count}`,
+            n
+        );
+
+        updateBoard(solutionCells, positions);
+
+        status.textContent =
+            `Solutions Found: ${solutionNumber.count}/${totalSolutions}`;
+
+        await wait();
+
+        return;
+    }
+
+    for (let col = 0; col < n; col++) {
+
+        // Try placing queen
+        positions[row] = col;
+
+        if (isSafe(positions, row, col)) {
+
+            await solveNQueen(
+                row + 1,
+                positions,
+                solutionNumber,
+                totalSolutions
+            );
+
+        }
+
+        // Backtracking
+        positions[row] = -1;
+    }
+}
+
+// Status element
+const status = document.createElement("p");
+status.style.textAlign = "center";
+status.style.fontSize = "18px";
+status.style.color = "#1684a5";
+
+// Play button
+playButton.onclick = async function () {
+
+    // Prevent multiple executions
+    if (isRunning) return;
+
+    n = Number(numberbox.value);
+
+    // Input validation
+    if (!Number.isInteger(n) || n < 1 || n > 8) {
+
+        alert("Please enter a number between 1 and 8.");
+        numberbox.focus();
+        return;
+    }
+
+    isRunning = true;
+    isPaused = false;
+
+    playButton.disabled = true;
+    numberbox.disabled = true;
+
+    if (pauseButton) {
+        pauseButton.textContent = "Pause";
+        pauseButton.disabled = false;
+    }
+
+    try {
+
+        // Clear previous execution completely
+        chessBoard.innerHTML = "";
+        arrangement.innerHTML = "";
+
+        // Display board information
+        const info = document.createElement("p");
+
+        info.className = "queen-info";
+
+        info.textContent =
+            `For ${n}x${n} board, ${solutionCounts[n]} arrangements are possible.`;
+
+        info.style.textAlign = "center";
+        info.style.fontSize = "22px";
+        info.style.color = "#1684a5";
+
+        arrangement.appendChild(info);
+
+        // Add status
+        status.textContent =
+            `Solutions Found: 0/${solutionCounts[n]}`;
+
+        arrangement.appendChild(status);
+
+        // Initial queen positions
+        const positions = new Array(n).fill(-1);
+
+        // Track solutions
+        const solutionNumber = { count: 0 };
+
+        // Run algorithm
+        await solveNQueen(
+            0,
+            positions,
+            solutionNumber,
+            solutionCounts[n]
+        );
+
+        // Final message
+        status.textContent =
+            `Completed! Total Solutions: ${solutionNumber.count}`;
+
+    } catch (error) {
+
+        console.error("N-Queen Error:", error);
+        alert("Something went wrong. Please try again.");
+
+    } finally {
+
+        // IMPORTANT: Enable input for next execution
+        isRunning = false;
+        isPaused = false;
+
         numberbox.disabled = false;
-    }
+        playButton.disabled = false;
+        numberbox.focus();
 
-    isValid = async (board, r, col, n) => {
-        //Setting the current box color to orange
-        const table = document.getElementById(`table-${this.uuid[board]}`);
-        const currentRow = table.firstChild.childNodes[r];
-        const currentColumn = currentRow.getElementsByTagName("td")[col];
-        currentColumn.innerHTML = queen;
-        // currentColumn.style.backgroundColor = "#FF9F1C";
-        await q.delay();
-
-        // Checking the queen in the same column
-        for (let i = r - 1; i >= 0; --i) {
-            const row = table.firstChild.childNodes[i];
-            const column = row.getElementsByTagName("td")[col];
-
-            const value = column.innerHTML;
-
-            if (value == queen) {
-                column.style.backgroundColor = "#FB5607";
-                currentColumn.innerHTML = "-"
-                return false;
-            }
-            column.style.backgroundColor = "#ffca3a";
-            await q.delay();
-        }
-
-        //Checking the upper left diagonal
-        for (let i = r - 1, j = col - 1; i >= 0 && j >= 0; --i, --j) {
-            const row = table.firstChild.childNodes[i];
-            const column = row.getElementsByTagName("td")[j];
-            const value = column.innerHTML;
-
-            if (value == queen) {
-                column.style.backgroundColor = "#fb5607";
-                currentColumn.innerHTML = "-"
-                return false;
-            }
-            column.style.backgroundColor = "#ffca3a";
-            await q.delay();
-        }
-
-        // Checking the upper right diagonal
-        for (let i = r - 1, j = col + 1; i >= 0 && j < n; --i, ++j) {
-            const row = table.firstChild.childNodes[i];
-            const column = row.getElementsByTagName("td")[j];
-
-            const value = column.innerHTML;
-
-            if (value == queen) {
-                column.style.backgroundColor = "#FB5607";
-                currentColumn.innerHTML = "-"
-                return false;
-            }
-            column.style.backgroundColor = "#ffca3a";
-            await q.delay();
-        }
-        return true;
-    }
-
-    clearColor = async (board) => {
-        for (let j = 0; j < n; ++j) {
-            const table = document.getElementById(`table-${this.uuid[board]}`);
-            const row = table.firstChild.childNodes[j];
-            for (let k = 0; k < n; ++k)
-                (j + k) & 1
-                    ? (row.getElementsByTagName("td")[k].style.backgroundColor = "#FF9F1C")
-                    : (row.getElementsByTagName("td")[k].style.backgroundColor = "#FCCD90");
+        if (pauseButton) {
+            pauseButton.textContent = "Pause";
+            pauseButton.disabled = true;
         }
     }
-
-    delay = async () => {
-        await new Promise((done) => setTimeout(() => done(), speed));
-    }
-
-    solveQueen = async (board, r, n) => {
-        if (r == n) {
-            ++Board;
-            let table = document.getElementById(`table-${this.uuid[Board]}`);
-            for (let k = 0; k < n; ++k) {
-                let row = table.firstChild.childNodes[k];
-                row.getElementsByTagName("td")[this.position[board][k]].innerHTML = queen;
-            }
-            this.position[Board] = this.position[board];
-            return;
-        }
-
-        for (let i = 0; i < n; ++i) {
-            await q.delay();
-            // console.log("outside:" + board);
-            await q.clearColor(board);
-            if (await q.isValid(board, r, i, n)) {
-                await q.delay();
-                // console.log("inside:" + board)
-                await q.clearColor(board);
-                let table = document.getElementById(`table-${this.uuid[board]}`);
-                let row = table.firstChild.childNodes[r];
-                row.getElementsByTagName("td")[i].innerHTML = queen;
-
-                this.position[board][r] = i;
-
-                if (await q.solveQueen(board, r + 1, n))
-                    await q.clearColor(board);
-
-                await q.delay();
-                board = Board;
-                // console.log(this.Board)
-                table = document.getElementById(`table-${this.uuid[board]}`);
-                // console.log(JSON.parse(JSON.stringify(table)));
-                row = table.firstChild.childNodes[r];
-                row.getElementsByTagName("td")[i].innerHTML = "-";
-
-                delete this.position[`${board}`][`${r}`];
-            }
-        }
-    }
-}
-
-playButton.onclick = async function visualise() {
-    const chessBoard = document.getElementById("n-queen-board");
-    const arrangement = document.getElementById("queen-arrangement");
-
-    n = numberbox.value;
-    q = new Queen();
-
-    if (n > 8) {
-        numberbox.value = "";
-        alert("Queen value is too large");
-        return;
-    } else if (n < 1) {
-        numberbox.value = "";
-        alert("Queen value is too small");
-        return;
-    }
-
-    // Removing all the of previous execution context
-    while (chessBoard.hasChildNodes()) {
-        chessBoard.removeChild(chessBoard.firstChild);
-    }
-    if (arrangement.hasChildNodes()) {
-        arrangement.removeChild(arrangement.lastChild)
-    }
-
-    const para = document.createElement("p");
-    para.setAttribute("class", "queen-info");
-    para.innerHTML = `For ${n}x${n} board, ${array[n] - 1} arrangements are possible.`;
-    arrangement.appendChild(para);
-
-    //Adding boards to the Div
-    if (chessBoard.childElementCount === 0) {
-        for (let i = 0; i < array[n]; ++i) {
-            q.uuid.push(Math.random());
-            let div = document.createElement('div');
-            let table = document.createElement('table');
-            let header = document.createElement('h4');
-            // div.setAttribute("id", `div-${100 + uuid[i]}`)
-            header.innerHTML = `Board ${i + 1} `
-            table.setAttribute("id", `table-${q.uuid[i]}`);
-            header.setAttribute("id", `paragraph-${i}`);
-            chessBoard.appendChild(div);
-            div.appendChild(header);
-            div.appendChild(table);
-        }
-    }
-
-    for (let k = 0; k < array[n]; ++k) {
-        let table = document.getElementById(`table-${q.uuid[k]}`);
-        for (let i = 0; i < n; ++i) {
-            const row = table.insertRow(i); // inserting ith row
-            row.setAttribute("id", `Row${i} `);
-            for (let j = 0; j < n; ++j) {
-                const col = row.insertCell(j); // inserting jth column
-                (i + j) & 1
-                    ? (col.style.backgroundColor = "#FF9F1C")
-                    : (col.style.backgroundColor = "#FCCD90");
-                col.innerHTML = "-";
-                col.style.border = "0.3px solid #373f51";
-            }
-        }
-        await q.clearColor(k);
-    }
-    await q.nQueen();
 };
