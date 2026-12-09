@@ -15,7 +15,7 @@ const queen = "♛";
 
 // Variables
 let n;
-let speed = 41;
+let speed = 410;
 let isRunning = false;
 let isPaused = false;
 
@@ -23,11 +23,15 @@ let isPaused = false;
 const solutionCounts = [0, 1, 0, 0, 2, 10, 4, 40, 92];
 
 // Update speed slider
-speed = 101 - Number(slider.value);
+function updateSpeed(value) {
+    speed = 5 + (100 - Number(value)) * 0.45;
+}
+
+updateSpeed(slider.value);
 
 slider.oninput = function () {
     progressBar.style.width = this.value + "%";
-    speed = 101 - Number(this.value);
+    updateSpeed(this.value);
 };
 
 // Delay function
@@ -107,7 +111,7 @@ function createBoard(title, size) {
 }
 
 // Display queen positions
-function updateBoard(cells, positions) {
+function updateBoard(cells, positions, attempt) {
 
     for (let i = 0; i < n; i++) {
 
@@ -116,6 +120,10 @@ function updateBoard(cells, positions) {
             cells[i][j].textContent =
                 positions[i] === j ? queen : "-";
 
+            cells[i][j].style.backgroundColor =
+                attempt && attempt.row === i && attempt.col === j
+                    ? (attempt.safe ? "#80ed99" : "#ff6b6b")
+                    : (i + j) % 2 === 0 ? "#FCCD90" : "#FF9F1C";
         }
     }
 }
@@ -157,33 +165,34 @@ async function solveNQueen(
             n
         );
 
-        updateBoard(solutionCells, positions);
-
-        status.textContent =
-            `Solutions Found: ${solutionNumber.count}/${totalSolutions}`;
-
-        await wait();
+        const displayedPositions = new Array(n).fill(-1);
+        for (let solutionRow = 0; solutionRow < n; solutionRow++) {
+            displayedPositions[solutionRow] = positions[solutionRow];
+            updateBoard(solutionCells, displayedPositions, {
+                row: solutionRow,
+                col: positions[solutionRow],
+                safe: true
+            });
+            status.textContent =
+                `Solution ${solutionNumber.count}/${totalSolutions}: placing queen ${solutionRow + 1} of ${n}`;
+            await wait();
+        }
 
         return;
     }
 
     for (let col = 0; col < n; col++) {
-
-        // Try placing queen
         positions[row] = col;
 
         if (isSafe(positions, row, col)) {
-
             await solveNQueen(
                 row + 1,
                 positions,
                 solutionNumber,
                 totalSolutions
             );
-
         }
 
-        // Backtracking
         positions[row] = -1;
     }
 }
